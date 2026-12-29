@@ -39,7 +39,7 @@ export function HeroSection() {
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
-          <ContactButton href={`mailto:${content.email}`} />
+          <ContactButton href={`mailto:${content.email}`} compact />
         </FadeIn>
       </div>
 

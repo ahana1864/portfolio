@@ -48,7 +48,7 @@ export const content = {
   // Two rows of website screenshots that slide sideways as you scroll.
   // Add `src: '/your-image.png'`; leave it out for a styled placeholder until you have one.
   marqueeRow1: [
-    { label: 'VectorShift', src: '/images/digital-twin.webp' },
+    { label: 'Digital Twin', src: '/images/digital-twin.webp' },
     { label: 'CloudSense', src: '/images/cloud-sense.webp' },
     { label: 'Chess Union', src: '/images/chess-union.webp' },
     { label: 'SSH Honeypot', src: '/images/honeypot.webp' },
@@ -56,7 +56,7 @@ export const content = {
   marqueeRow2: [
     { label: 'SSH Honeypot', src: '/images/honeypot.webp' },
     { label: 'Chess Union', src: '/images/chess-union.webp' },
-    { label: 'VectorShift', src: '/images/digital-twin.webp' },
+    { label: 'Digital Twin', src: '/images/digital-twin.webp' },
     { label: 'CloudSense', src: '/images/cloud-sense.webp' },
   ] as { label: string; src?: string }[],
 
@@ -112,7 +112,7 @@ export const content = {
         images: ['/images/honeypot.webp'] as string[],
       },
       {
-        name: 'VectorShift',
+        name: 'Digital Twin',
         category: 'Hackathon',
         href: 'https://digital-twin-transformer.onrender.com/',
         description: 'A real-time digital-twin dashboard for a power transformer, built for PowerNext-AI.',
