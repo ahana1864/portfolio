@@ -1,0 +1,126 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  background: #0c0c0c;
+  font-family: 'Kanit', sans-serif;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+.hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---- Hero portrait wrapper ---- */
+.hero-portrait-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  width: min(112vw, 440px);
+  touch-action: pan-y;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .hero-portrait-wrap {
+    width: 500px;
+  }
+}
+@media (min-width: 768px) {
+  .hero-portrait-wrap {
+    width: 600px;
+  }
+}
+@media (min-width: 1024px) {
+  .hero-portrait-wrap {
+    width: clamp(640px, 78vh, 46vw);
+  }
+}
+
+/* ---- Particle portrait ---- */
+.portrait-canvas {
+  position: absolute;
+  left: -30%;
+  top: -30%;
+  width: 160%;
+  height: 160%;
+  pointer-events: none;
+}
+.portrait-screen {
+  position: absolute;
+  left: 22%;
+  top: 27.5%;
+  width: 56%;
+  height: 33%;
+  container-type: inline-size;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* cqw units resolve against the nearest ancestor container, so the text lives in a child */
+.portrait-screen-text {
+  padding: 8cqw 3.6cqw 2cqw;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: clamp(8px, 4.1cqw, 15px);
+  line-height: 1.55;
+  color: #8dffbd;
+  text-shadow: 0 0 8px rgba(80, 255, 150, 0.55);
+}
+.portrait-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: #8dffbd;
+  box-shadow: 0 0 8px rgba(80, 255, 150, 0.7);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(2deg);
+  }
+}
+.float-slow {
+  animation: float 7s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .portrait-cursor {
+    animation: none;
+  }
+}
